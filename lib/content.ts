@@ -24,8 +24,12 @@ export type Tool = {
   invert?: boolean;
 };
 
+// On Vercel this is the production domain of the project, also a custom one.
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const SITE = {
-  url: "https://example.com",
+  // Server only. Hosting elsewhere? Replace the example address.
+  url: vercelDomain ? `https://${vercelDomain}` : "https://example.com",
   name: "Steve Mason",
   role: "Frontend Developer",
   country: "PT",

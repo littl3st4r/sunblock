@@ -35,7 +35,7 @@ Open `http://localhost:3000`.
 
 ### 1. Texts and links
 
-Edit `lib/content.ts`. Set `SITE.url` to your real domain before you deploy: the canonical URL, sitemap and social image depend on it.
+Edit `lib/content.ts`. On Vercel the site address is picked up on its own. On other hosts, set `SITE.url` to your real domain before you deploy: the canonical URL, sitemap and social image depend on it.
 
 A project title becomes a link when you give the project an `href`.
 
