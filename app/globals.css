@@ -1,0 +1,376 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Light is day, dark is night. The sky is the brand colour, the page is the
+ * ground under it, and --star (sun, star, main action) is the one accent.
+ */
+@layer base {
+  :root {
+    --sky: 216 100% 79%;
+    --sky-foreground: 231 55% 12%;
+    --hills: 217 78% 69%;
+    --star: 46 100% 60%;
+    --star-edge: 38 92% 42%;
+    --ink: 231 55% 12%; /* text on the star colour, in both themes */
+
+    --background: 220 50% 97%;
+    --foreground: 231 55% 12%;
+    --soft: 229 22% 36%; /* secondary text */
+    --panel: 219 60% 91%;
+    --panel-hover: 219 45% 88%;
+    --line: 220 32% 82%;
+
+    --block: 22px;
+  }
+
+  .dark {
+    --sky: 231 54% 34%;
+    --sky-foreground: 220 100% 97%;
+    --hills: 232 52% 24%;
+
+    --background: 233 52% 11%;
+    --foreground: 220 100% 97%;
+    --soft: 224 40% 79%;
+    --panel: 232 46% 18%;
+    --panel-hover: 232 40% 25%;
+    --line: 231 34% 29%;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --block: 34px;
+    }
+  }
+  @media (min-width: 1100px) {
+    :root {
+      --block: 42px;
+    }
+  }
+
+  * {
+    @apply border-line;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 0;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: hsl(var(--star));
+    color: hsl(var(--ink));
+  }
+  a[href],
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+  }
+  .display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 0.88;
+    letter-spacing: 0;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap px-4 font-medium;
+    transition: background-color 100ms, box-shadow 100ms, transform 100ms;
+  }
+  .btn:active {
+    transform: translateY(2px);
+  }
+  .btn-lg {
+    @apply min-h-14 px-5 sm:px-6;
+  }
+  .btn-star {
+    padding-bottom: 4px;
+    background: hsl(var(--star));
+    color: hsl(var(--ink));
+    box-shadow: inset 0 -5px 0 hsl(var(--star-edge));
+  }
+  .btn-star:hover {
+    background: hsl(var(--star) / 0.88);
+  }
+  .btn-star:active {
+    box-shadow: inset 0 -2px 0 hsl(var(--star-edge));
+  }
+  .btn-outline {
+    @apply border-2 border-current hover:bg-foreground/10;
+  }
+
+  /* Links */
+  .text-link {
+    @apply inline-flex min-h-11 items-center underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:text-foreground hover:decoration-current;
+  }
+  .nav-link {
+    @apply inline-flex min-h-11 items-center px-3 underline decoration-transparent decoration-4 underline-offset-8 transition-colors hover:decoration-current;
+  }
+  .nav-link[aria-current] {
+    @apply font-medium decoration-current;
+  }
+
+  /* Sky scenes */
+  .hero,
+  .contact,
+  .scene {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: hsl(var(--sky));
+    color: hsl(var(--sky-foreground));
+    transition: background-color 600ms ease;
+  }
+  .terrain {
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    width: calc(64 * var(--block));
+    height: calc(8 * var(--block));
+    max-width: none;
+    margin-left: calc(-32 * var(--block));
+    pointer-events: none;
+    transition: color 600ms ease;
+  }
+  .terrain-ceiling {
+    top: -1px;
+    bottom: auto;
+    transform: rotate(180deg);
+  }
+  .scene {
+    --block: 24px;
+  }
+  .scene.bg-panel {
+    background-color: hsl(var(--panel));
+  }
+  .night-only,
+  .day-only {
+    position: absolute;
+    inset: 0;
+    transition: opacity 600ms ease;
+  }
+  .night-only,
+  .dark .day-only {
+    opacity: 0;
+  }
+  .dark .night-only {
+    opacity: 1;
+  }
+  .star {
+    position: absolute;
+    width: calc(var(--block) / 6);
+    height: calc(var(--block) / 6);
+    background: hsl(0 0% 100%);
+  }
+  .cloud,
+  .cloud::after {
+    position: absolute;
+    width: calc(5 * var(--block));
+    height: var(--block);
+    background: hsl(0 0% 100% / 0.55);
+  }
+  .cloud::after {
+    content: "";
+    display: block;
+    top: 100%;
+    left: calc(-1 * var(--block));
+    width: calc(8 * var(--block));
+  }
+
+  /* Hero: copy on top and character below on phones, side by side from 768px */
+  .hero {
+    --stand: 5;
+    display: flex;
+    min-height: max(100svh, 44rem);
+    padding-top: 6.5rem;
+    padding-bottom: calc(18 * var(--block));
+  }
+  .character {
+    position: absolute;
+    bottom: calc(3 * var(--block) - 3px);
+    left: calc(50% + var(--stand) * var(--block));
+    height: calc(12.5 * var(--block));
+    aspect-ratio: 421 / 910;
+    transform: translateX(-50%);
+  }
+  .character img {
+    width: 100%;
+    height: 100%;
+    animation: land 620ms cubic-bezier(0.5, 0, 0.9, 0.5) both;
+  }
+  .sky-toggle {
+    position: absolute;
+    bottom: calc(9 * var(--block));
+    left: calc(50% + (var(--stand) - 9.5) * var(--block));
+    width: calc(5 * var(--block));
+    height: calc(5 * var(--block));
+  }
+  .sky-sun,
+  .sky-moon {
+    position: absolute;
+    inset: 0;
+    transition:
+      transform 700ms cubic-bezier(0.3, 0, 0.2, 1),
+      opacity 400ms ease;
+  }
+  .sky-sun {
+    background: hsl(var(--star));
+    box-shadow: 0 0 0 calc(var(--block) * 0.5) hsl(var(--star) / 0.35);
+  }
+  .sky-moon {
+    background: hsl(222 70% 93%);
+  }
+  .sky-moon i {
+    position: absolute;
+    width: 20%;
+    height: 20%;
+    background: hsl(224 40% 80%);
+  }
+  .sky-moon i:nth-child(1) {
+    left: 20%;
+    top: 20%;
+  }
+  .sky-moon i:nth-child(2) {
+    left: 60%;
+    top: 40%;
+    height: 40%;
+  }
+  .sky-moon i:nth-child(3) {
+    left: 20%;
+    top: 70%;
+    height: 10%;
+  }
+  .sky-moon,
+  .dark .sky-sun {
+    opacity: 0;
+    transform: translateY(90%);
+  }
+  .dark .sky-moon {
+    opacity: 1;
+    transform: none;
+  }
+  .sky-toggle:hover .sky-sun,
+  .sky-toggle:hover .sky-moon {
+    filter: brightness(1.06);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      --stand: 7;
+      align-items: center;
+      padding-bottom: calc(5 * var(--block));
+    }
+    .hero-copy {
+      width: 58%;
+    }
+    .sky-toggle {
+      bottom: calc(14 * var(--block));
+      left: calc(50% + (var(--stand) - 1) * var(--block));
+    }
+  }
+  @media (min-width: 1100px) {
+    .sky-toggle {
+      bottom: calc(10.5 * var(--block));
+      left: calc(50% + (var(--stand) + 0.8) * var(--block));
+    }
+  }
+
+  /* Hides the hairline of sky that sub-pixel rounding leaves at the seams */
+  .hero {
+    background-image: linear-gradient(to top, hsl(var(--background)) 2px, transparent 2px);
+  }
+  .contact {
+    background-image: linear-gradient(hsl(var(--background)) 2px, transparent 2px);
+    padding-top: calc(5 * var(--block) + 3rem);
+    padding-bottom: 6rem;
+  }
+
+  /* On the day sky a yellow star needs an ink outline to stay visible */
+  .nav-star {
+    filter: drop-shadow(0 2px 0 hsl(var(--sky-foreground) / 0.55));
+  }
+
+  /* Hotbar */
+  .hotbar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    max-width: 34rem;
+    border: 4px solid hsl(var(--foreground));
+    background: hsl(var(--panel));
+  }
+  .hotbar-slot {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+  }
+  .hotbar-slot + .hotbar-slot {
+    border-left: 2px solid hsl(var(--line));
+  }
+  .hotbar-slot > * {
+    width: 52%;
+    height: 52%;
+  }
+  .hotbar-slot:hover {
+    background: hsl(var(--panel-hover));
+  }
+  .hotbar-slot[aria-pressed="true"] {
+    z-index: 1;
+    background: hsl(var(--background));
+    box-shadow: 0 0 0 4px hsl(var(--foreground)), 0 0 0 8px hsl(var(--star));
+  }
+}
+
+@keyframes land {
+  from {
+    transform: translateY(-60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
