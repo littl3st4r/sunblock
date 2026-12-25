@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Handjet, Rubik } from "next/font/google";
+import { Handjet } from "next/font/google";
+import localFont from "next/font/local";
 
 import { ThemeProvider } from "next-themes";
 
@@ -11,7 +12,23 @@ import { SITE, TOOLS } from "@/lib/content";
 
 import "./globals.css";
 
-const body = Rubik({ subsets: ["latin"], variable: "--font-sans" });
+// Fan-made copy of the in-game lettering. Credits are in app/fonts/README.md
+const body = localFont({
+  src: "./fonts/minecraft.woff2",
+  weight: "400",
+  variable: "--font-sans",
+  adjustFontFallback: false,
+});
+// Draws what the font above lacks: accented letters, dashes, ©.
+// Its pixel is 1/9 em instead of 1/8, so it is scaled up to match.
+const bodyExtra = localFont({
+  src: "./fonts/monocraft.woff2",
+  weight: "400",
+  variable: "--font-sans-extra",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "size-adjust", value: "112.5%" }],
+});
 // Letters built from square dots, like the pixels of the character.
 const display = Handjet({ subsets: ["latin"], variable: "--font-display" });
 
@@ -81,7 +98,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${body.variable} ${display.variable}`}
+      className={`${body.variable} ${bodyExtra.variable} ${display.variable}`}
     >
       <body className="min-h-[100svh] min-w-56 font-sans antialiased">
         <a

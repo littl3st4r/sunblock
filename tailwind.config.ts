@@ -9,7 +9,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "var(--font-sans-extra)", "system-ui", "sans-serif"],
       },
       colors: {
         sky: { DEFAULT: token("sky"), foreground: token("sky-foreground") },

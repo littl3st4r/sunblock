@@ -80,6 +80,7 @@ In `lib/sprites.ts`, `#` is the text colour, `+` is the accent, `o` is a softer 
 
 ```text
 app/                    Layout, metadata, social image, global styles
+app/fonts/              Text fonts and their licenses
 components/component/   Navigation, footer, character, sun and moon, hotbar
 components/section/     Hero, about, projects, services, contact
 components/ui/          Terrain, pixel art, GitHub icon
@@ -89,7 +90,7 @@ scripts/render-skin.mjs Skin renderer
 skins/default.png       Default skin
 ```
 
-Built with Next.js 16, React 19, TypeScript, Tailwind CSS 3, `next-themes` and Lenis. Fonts: Handjet and Rubik.
+Built with Next.js 16, React 19, TypeScript, Tailwind CSS 3, `next-themes` and Lenis. Fonts: Handjet for headings and a fan-made Minecraft font for text, with credits in [app/fonts](app/fonts/README.md).
 
 `next.config.mjs` sends a strict Content Security Policy. If you add analytics, embeds or images from another domain, allow that domain there first.
 
